@@ -101,3 +101,13 @@ dialog[open]::backdrop{animation:focusIn .34s ease-out}
 .pause *,.pause *:after,.pause *:before,.idle,.idle:after,.idle:before,.idle *{animation-play-state:paused!important}
 .still *,.still *:before,.still *:after,.still details::details-content{animation:none!important;transition:none!important}
 
+
+.install-note{margin:-10px 0 32px;max-width:890px;font-size:15px}
+.install-note p+p{margin-top:8px;font-size:14px}
+.install-note strong,.install-note a,details a{color:white}
+.install-note a,details a,.code-link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff60}
+.downloads{display:grid;gap:14px;justify-items:stretch;text-align:center;margin-top:20px;font-size:14px;color:#c4c4ca}
+.downloads .btn{font-size:16px;height:47px;margin:0;padding:0 12px}
+.code-link{color:#eee}.code-link:hover{text-decoration-color:white}
+@media(max-width:980px){.copy .downloads{max-width:340px}}
+

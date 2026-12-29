@@ -10,6 +10,11 @@ const apps=[
  ['Day Planner','Productivity',0,'Turn a task list into time blocks with breaks. See what fits today and carry unfinished work forward.','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15l3 3 5-5'],
  ['Scam Checker','Safety',0,'Review redacted messages for pressure tactics and risky payment requests offline. Verify suspicious requests independently.','M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M10 6v5M10 14v.1']
 ];
+const installers=['Tweaks','Foundation','SecureStart','TuneUp','HomeLab','Incident','Planner','ScamCheck'];
+function downloadLinks(i){
+ const [name,,cost]=apps[i],file=installers[i]+'-Setup.exe';
+ return '<div class="downloads"><a class="btn bright" href="'+file+'" download="'+file+'" aria-label="Download '+name+' setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download setup</a>'+(cost?'<a class="code-link" href="https://discord.gg/gAtYxdbgVq">Get a paid code on Discord ↗</a>':'<span>No activation needed</span>')+'</div>';
+}
 const motion=$('#motion'),media=matchMedia('(prefers-reduced-motion: reduce)');
 let full=false,paused=false;
 try{const pref=localStorage.getItem('smart-motion-v3');paused=pref==='off';full=pref==='full'}catch{}
@@ -42,7 +47,7 @@ let filter=0,index=0;
 function preview(i,scroll){
  index=(i+apps.length)%apps.length;
  const [name,category,cost,desc]=apps[index];
- copy.innerHTML='<div class="eyebrow">'+category+' &nbsp; / &nbsp; '+price(cost)+'</div><h3>'+name+'</h3><p>'+desc+'</p><a class="btn bright" href="https://discord.gg/gAtYxdbgVq">'+(cost?'Ask in Discord':'Get via Discord')+' ↗</a>';
+ copy.innerHTML='<div class="eyebrow">'+category+' &nbsp; / &nbsp; '+price(cost)+'</div><h3>'+name+'</h3><p>'+desc+'</p>'+downloadLinks(index);
  shot.src=''+index+'.jpg';shot.alt=name+' app screenshot';
  if(!paused&&(!media.matches||full)){[copy,shot].forEach((el,k)=>{el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.25,transform:'translateX('+(k?24:-14)+'px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})})}
  if(scroll){$('#approach').scrollIntoView();$('.shot').focus({preventScroll:true})}
@@ -52,13 +57,13 @@ const cardWatch='IntersectionObserver' in window?new IntersectionObserver(entrie
 }):null;
 function render(){
  cardWatch?.disconnect();
- $('.fine').textContent=(currency.value==='USD'?'One-time prices in USD.':'Estimates in '+currency.value+' using fixed sample rates. Final prices in USD.')+' Confirm availability and delivery in Discord before paying.';
+ $('.fine').textContent=(currency.value==='USD'?'One-time prices in USD.':'Estimates in '+currency.value+' using fixed sample rates. Final prices in USD.');
  filters.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===filter)));
  catalog.replaceChildren();
  apps.forEach(([name,category,cost,desc,path],i)=>{
   if(filter===1&&!cost||filter===2&&cost)return;
   const card=document.createElement('article');card.style.setProperty('--delay',(-i*1.63)+'s');
-  card.innerHTML='<div class="row"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg></span><span class="eyebrow">'+category+'</span></div><h3>'+name+'</h3><p>'+desc+'</p><div class="buy"><strong>'+price(cost)+'</strong><button aria-label="Preview '+name+'">Preview <svg><use href="#arrow"/></svg></button></div>';
+  card.innerHTML='<div class="row"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg></span><span class="eyebrow">'+category+'</span></div><h3>'+name+'</h3><p>'+desc+'</p><div class="buy"><strong>'+price(cost)+'</strong><button aria-label="Preview '+name+'">Preview <svg><use href="#arrow"/></svg></button></div>'+downloadLinks(i);
   card.querySelector('button').onclick=()=>preview(i,true);
   catalog.append(card);
   if('IntersectionObserver' in window)cardWatch.observe(card);
