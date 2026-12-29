@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" preserveAspectRatio="none">
+<defs>
+<linearGradient id="glass" x2=".28" y2="1">
+<stop stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".03"/><stop offset=".55" stop-color="#eee" stop-opacity=".38"/><stop offset=".56" stop-color="#aaa" stop-opacity=".13"/><stop offset=".68" stop-color="#111" stop-opacity=".14"/><stop offset=".86" stop-color="#ddd" stop-opacity=".34"/><stop offset="1" stop-color="white" stop-opacity=".04"/>
+</linearGradient>
+<linearGradient id="edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".39" stop-color="white" stop-opacity=".55"/><stop offset=".52" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop/><stop offset=".23" stop-color="white"/><stop offset=".79" stop-color="white"/><stop offset="1"/></linearGradient>
+<mask id="crop"><rect width="1600" height="850" fill="url(#fade)"/></mask>
+<g id="fold"><path d="M-50 600 C310 230 520 885 953 494 S1420 92 1690 310 L1700 480 C1350 103 1100 572 813 627 S218 347 -50 662Z" fill="url(#glass)" stroke="url(#edge)"/>
+<path d="M-30 622 Q174 360 547 588 C974 832 1223 -115 1700 371" stroke="url(#edge)" stroke-width="2" fill="none"/></g></defs>
+<g mask="url(#crop)"><use href="#fold"/><use href="#fold" opacity=".53" transform="translate(-60 42) scale(1.05 1.03)"/><use href="#fold" opacity=".36" transform="translate(-40 850) scale(1 -1)"/></g></svg>
