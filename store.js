@@ -2,8 +2,8 @@
 const $=s=>document.querySelector(s), root=document.documentElement;
 const apps=[
  ['Premium Tweaks','Gaming',24,'Apply a gaming preset or tune CPU response, core parking, storage power and pointer settings separately. Preview changes and undo them later.','M13 2 4 14h7l-1 8 10-13h-8z'],
- ['Foundation Bundle','Four apps',19,'Get SecureStart, Tune-Up, Home Lab Pack and Incident Notes together in one app with a shared report library.','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
- ['SecureStart','Security',7,'Compare antivirus, firewall, update policy and account control status against a session baseline. Track recovery readiness.','M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6'],
+ ['Foundation Bundle','Four apps',19,'Get SecureStart with file scanning, Tune-Up, Home Lab Pack and Incident Notes together with a shared report library.','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+ ['SecureStart','Security',7,'Scan a file with your Windows antivirus provider, compare SHA-256 fingerprints and track changes in antivirus, firewall and account protection.','M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6'],
  ['Tune-Up','Performance',9,'Record CPU and memory load, compare workloads, review startup entries and estimate storage needs before installing a game.','M2 13h5l3-9 4 16 3-9h5'],
  ['Home Lab Pack','Practice',6,'Filter six fictional event timelines, test your conclusions and save your progress. Plan an isolated practice environment.','M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10'],
  ['Incident Notes','Response',5,'Build a UTC timeline and filter your handoff by next actions, escalations or evidence. Export a readable text copy.','M5 2h10l4 4v16H5z M9 9h6M9 13h6M9 17h4'],
