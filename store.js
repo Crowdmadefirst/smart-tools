@@ -10,10 +10,11 @@ const apps=[
  ['Day Planner','Productivity',0,'Turn a task list into time blocks with breaks. See what fits today and carry unfinished work forward.','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15l3 3 5-5'],
  ['Scam Checker','Safety',0,'Review redacted messages for pressure tactics and risky payment requests offline. Verify suspicious requests independently.','M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M10 6v5M10 14v.1']
 ];
-const installers=['Tweaks','Foundation','SecureStart','TuneUp','HomeLab','Incident','Planner','ScamCheck'];
+const installers={'Day Planner':'Planner-Setup.exe','Scam Checker':'ScamCheck-Setup.exe'};
 function downloadLinks(i){
- const [name,,cost]=apps[i],file=installers[i]+'-Setup.exe';
- return '<div class="downloads"><a class="btn bright" href="'+file+'" download="'+file+'" aria-label="Download '+name+' setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download setup</a>'+(cost?'<a class="code-link" href="https://discord.gg/gAtYxdbgVq">Get a paid code on Discord ↗</a>':'<span>No activation needed</span>')+'</div>';
+ const [name,,cost]=apps[i],file=installers[name];
+ if(cost||!file)return '<div class="downloads"><a class="btn bright" href="https://discord.gg/gAtYxdbgVq" aria-label="Purchase '+name+' on Discord"><svg><use href="#discord"/></svg>Purchase on Discord</a><span>Private installer and code after payment</span></div>';
+ return '<div class="downloads"><a class="btn bright" href="'+file+'" download="'+file+'" aria-label="Download '+name+' setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download setup</a><span>No activation needed</span></div>';
 }
 const motion=$('#motion'),media=matchMedia('(prefers-reduced-motion: reduce)');
 let full=false,paused=false;
